@@ -1,0 +1,10 @@
+services:
+  web:
+    build: .
+    ports:
+      - "5173:5173"
+    volumes:
+      - .:/app
+      - /app/node_modules # évite d'écraser node_modules du conteneur par celui (absent) de l'hôte
+    environment:
+      - CHOKIDAR_USEPOLLING=true # fiabilise le hot-reload sur certains systèmes de fichiers montés (notamment Mac)
